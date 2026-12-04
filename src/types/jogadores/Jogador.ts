@@ -60,6 +60,7 @@ export type JogadorNameMap = {
   [id: string]: {
     nome: string;
     fotoUrl: string | null;
+    status: JogadorStatus;
   };
 };
 

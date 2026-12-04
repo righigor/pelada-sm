@@ -24,6 +24,7 @@ export function useCreatePremiacao() {
           nome: cat.nome,
           tipoCalculo: cat.tipoCalculo,
           funcaoReferencia: cat.funcaoReferencia,
+          descricao: cat.descricao,
           vencedorId: null,
           vencedorNome: null,
           detalhes: ""

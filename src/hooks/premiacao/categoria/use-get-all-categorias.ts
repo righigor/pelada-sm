@@ -7,6 +7,7 @@ export interface Categoria {
   nome: string;
   icone: string;
   tipoCalculo: 'AUTOMATICO' | 'MANUAL';
+  descricao: string;
   funcaoReferencia: string | null;
 }
 

@@ -11,8 +11,6 @@ import { getTemaPorNome } from "@/components/premiacao/temas-premiacao";
 export default function PremiacaoDetalhesPage() {
   const { id } = useParams<{ id: string }>();
   const { data: premiacao, isLoading, error } = useGetPremiacaoById(id);
-  
-  console.log("premiacao", premiacao);
 
   const [selectedCatIndex, setSelectedCatIndex] = useState<number | null>(null);
 

@@ -19,6 +19,7 @@ export interface PremiacaoEdicao {
     funcaoReferencia: string | null;
     vencedorId: string | null;
     vencedorNome: string | null;
+    descricao: string;
     vencedorFotoUrl: string | null;
     detalhes: string;
   }>;

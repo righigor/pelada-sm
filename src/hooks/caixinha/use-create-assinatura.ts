@@ -24,7 +24,6 @@ export function useCreateAssinatura() {
       }
 
       const resultado = await response.json();
-      console.log("resultado", resultado);
       return Array.isArray(resultado) ? resultado[0] : resultado;
     },
     onSuccess: () => {

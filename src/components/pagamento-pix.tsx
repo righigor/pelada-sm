@@ -20,8 +20,6 @@ export default function PagamentoPix({ pixDados }: PagamentoPixProps) {
     });
   };
 
-  console.log(pixDados)
-
   return (
     <>
       <CardHeader className="space-y-1 text-center">
