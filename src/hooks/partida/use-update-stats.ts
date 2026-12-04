@@ -17,8 +17,6 @@ export const useUpdateStats = (partidaId: string) => {
       const { time, jogadorId, campo, valor } = payload;
       const docRef = doc(db, "partidas", partidaId);
 
-      console.log(payload)
-
       const caminhoEstatistica = `timesEstatisticas.${time}.jogadores.${jogadorId}.${campo}`;
 
       await updateDoc(docRef, {

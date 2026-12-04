@@ -6,8 +6,6 @@ import PremiacaoHistoricoCard from "@/components/premiacao-historico-card";
 export default function PremiacoesPage() {
   const { data: premiacoes, isLoading, error } = useGetAllPremiacoes();
 
-  console.log("premiacoes", premiacoes);
-
   return (
     <div className="w-full max-w-6xl mx-auto space-y-6 mt-8 container px-8 py-8">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b pb-5">

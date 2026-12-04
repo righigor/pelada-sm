@@ -32,7 +32,7 @@ export default function PremiacaoEmAndamentoDetalhes({
 
         <div className="grid md:grid-cols-3 gap-4">
           {p.categorias.map((cat) => (
-            <LinhaCategoria key={cat.idCategoria} cat={cat} />
+            <LinhaCategoria premiacaoId={p.id} key={cat.idCategoria} cat={cat} />
           ))}
         </div>
       </div>

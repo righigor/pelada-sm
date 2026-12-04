@@ -23,6 +23,7 @@ import { PortalTransparenciaPage } from "@/pages/portal-transparecia-page";
 import { AdminCaixinhaPage } from "@/pages/admin-caixinha";
 import { EstatisticasPage } from "@/pages/estatisticas-page";
 import AdminJogadoresStatusPage from "@/pages/admin-jogadores-status";
+import PremiacaoVotacaoPage from "@/pages/premiacao-votacao-page";
 
 const router = createBrowserRouter([
   {
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
       { path: "/partida/editar-times-sorteados/:partidaId", element: <EditarTimesSorteados /> },
 
       {path: "pagamento-aprovado", element: <PagamentoAprovadoPage />},
+      { path: "/premiacoes/:premiacaoId/votar", element: <PremiacaoVotacaoPage /> },
 
       { path: "/admin/jogador", element: <AddJogadoresPage /> },
       { path: "/admin/jogadores", element: <AdminAllJogadoresPage /> },

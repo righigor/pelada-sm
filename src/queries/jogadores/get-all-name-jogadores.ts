@@ -12,7 +12,7 @@ export async function getAllNameJogadores(): Promise<JogadorNameMap> {
 
   snapshot.forEach((doc) => {
     const data = doc.data() as JogadorNewResponseType;
-    jogadoresNameMap[doc.id] = { nome: data.nome, fotoUrl: data.fotoUrl };
+    jogadoresNameMap[doc.id] = { nome: data.nome, fotoUrl: data.fotoUrl, status: data.status };
   });
 
   return jogadoresNameMap;
