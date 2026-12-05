@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Dialog,
   DialogContent,
@@ -8,15 +7,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-  Command,
-  CommandEmpty,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
 import AvatarLoad from "../avatar-load";
 import type { JogadorOpcao } from "./categoria-votacao-card";
+import { Check } from "lucide-react";
 
 interface PosicaoProps {
   nome: string;
@@ -53,11 +46,9 @@ export function SeletorPosicao({
           />
 
           <div className="flex flex-col items-center gap-1">
-          <span className="max-w-full truncate text-xs font-medium text-white">
-            {jogadorSelecionado?.nome ?? nome}
-          </span>
-
-
+            <span className="max-w-full truncate text-xs font-medium text-white">
+              {jogadorSelecionado?.nome ?? nome}
+            </span>
 
             <span className="rounded-full border border-white/30 bg-black/30 px-2 py-0.5 text-[10px] font-medium text-white">
               {descricao}
@@ -70,41 +61,34 @@ export function SeletorPosicao({
         </button>
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="max-h-[80dvh] overflow-y-auto sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Escolher {nome}</DialogTitle>
           <DialogDescription>
-            Selecione o jogador para essa posição.
+            Selecione um jogador para essa posição.
           </DialogDescription>
         </DialogHeader>
 
-        <Command>
-          <CommandInput placeholder="Buscar jogador..." />
-          <CommandList>
-            <CommandEmpty>Nenhum jogador encontrado.</CommandEmpty>
+        <div className="flex flex-col gap-2 overflow-y-auto">
+          {jogadores.map((jogador) => (
+            <button
+              key={jogador.id}
+              type="button"
+              onClick={() => selecionarJogador(jogador)}
+              className={`flex items-center justify-between rounded-lg border p-3 text-left transition-colors ${
+                jogadorSelecionado?.id === jogador.id
+                  ? "border-primary bg-primary/10"
+                  : "border-border hover:bg-accent"
+              }`}
+            >
+              <span className="text-sm font-medium">{jogador.nome}</span>
 
-            {jogadores.map((jogador) => (
-              <CommandItem
-                key={jogador.id}
-                value={`${jogador.nome} ${jogador.id}`}
-                onSelect={() => selecionarJogador(jogador)}
-                className="cursor-pointer"
-              >
-                <Avatar className="size-10 rounded-md">
-                  <AvatarImage
-                    src={jogador.fotoUrl ?? undefined}
-                    alt={jogador.nome}
-                  />
-                  <AvatarFallback>
-                    {jogador.nome.charAt(0).toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-
-                <span>{jogador.nome}</span>
-              </CommandItem>
-            ))}
-          </CommandList>
-        </Command>
+              {jogadorSelecionado?.id === jogador.id && (
+                <Check className="size-4 text-primary" />
+              )}
+            </button>
+          ))}
+        </div>
       </DialogContent>
     </Dialog>
   );

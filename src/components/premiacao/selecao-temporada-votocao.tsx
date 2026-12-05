@@ -73,7 +73,7 @@ export function SelecaoTemporadaVotacao({
       <div>
         <h2 className="text-xl font-bold">Seleção da Temporada</h2>
         <p className="text-sm text-muted-foreground">
-          Monte sua equipe escolhendo um jogador para cada posição. A seleção da temporada é formada por um jogador de cada pote, e o goleiro pode ser escolhido entre todos os jogadores ativos. As posições são meramente ilustrativas.
+          Monte sua equipe escolhendo um jogador para cada posição. A seleção da temporada é formada por um jogador de cada pote, e o goleiro pode ser escolhido entre todos os jogadores ativos. As posições de linha são meramente ilustrativas.
         </p>
       </div>
 
