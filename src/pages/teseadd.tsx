@@ -17,16 +17,16 @@ import {
   Timestamp,
   getDoc,
   writeBatch,
-  query,
-  collectionGroup,
-  where,
+  // query,
+  // collectionGroup,
+  // where,
   getDocs,
 } from "firebase/firestore";
-import type { PremiacaoEdicao } from "@/types/premiacao/Resultado";
-import type {
-  TrofeuJogador,
-  PosicaoSelecaoTemporada,
-} from "@/types/premiacao/Trofeu";
+// import type { PremiacaoEdicao } from "@/types/premiacao/Resultado";
+// import type {
+//   TrofeuJogador,
+//   PosicaoSelecaoTemporada,
+// } from "@/types/premiacao/Trofeu";
 
 type OpcaoVoto = "Linha" | "Goleiro" | "Espera";
 
@@ -41,7 +41,7 @@ export function AddPlayersManual() {
   const [newDate, setNewDate] = useState("");
   const [newLocal, setNewLocal] = useState("Colégio Santa Maria - Nova Suíça");
   const [premiacaoId, setPremiacaoId] = useState("");
-  const [migrandoTrofeus, setMigrandoTrofeus] = useState(false);
+  // const [migrandoTrofeus, setMigrandoTrofeus] = useState(false);
   const [excluindoPremiacao, setExcluindoPremiacao] = useState(false);
 
   // Estado da partida selecionada
@@ -143,172 +143,172 @@ export function AddPlayersManual() {
     return <p className="p-4">Carregando dados...</p>;
   }
 
-  async function migrarTrofeusPremiacao(premiacaoId: string) {
-    if (!premiacaoId.trim()) {
-      throw new Error("Informe o ID da premiação.");
-    }
+  // async function migrarTrofeusPremiacao(premiacaoId: string) {
+  //   if (!premiacaoId.trim()) {
+  //     throw new Error("Informe o ID da premiação.");
+  //   }
 
-    // 1. Busca a premiação antiga
-    const premiacaoRef = doc(db, "premiacoes", premiacaoId);
-    const premiacaoSnap = await getDoc(premiacaoRef);
+  //   // 1. Busca a premiação antiga
+  //   const premiacaoRef = doc(db, "premiacoes", premiacaoId);
+  //   const premiacaoSnap = await getDoc(premiacaoRef);
 
-    if (!premiacaoSnap.exists()) {
-      throw new Error("Premiação não encontrada.");
-    }
+  //   if (!premiacaoSnap.exists()) {
+  //     throw new Error("Premiação não encontrada.");
+  //   }
 
-    const premiacao = {
-      id: premiacaoSnap.id,
-      ...premiacaoSnap.data(),
-    } as PremiacaoEdicao;
+  //   const premiacao = {
+  //     id: premiacaoSnap.id,
+  //     ...premiacaoSnap.data(),
+  //   } as PremiacaoEdicao;
 
-    if (premiacao.status !== "FINALIZADA") {
-      throw new Error("A premiação ainda não foi finalizada.");
-    }
+  //   if (premiacao.status !== "FINALIZADA") {
+  //     throw new Error("A premiação ainda não foi finalizada.");
+  //   }
 
-    if (!premiacao.dataFinalizacao) {
-      throw new Error("A premiação não possui data de finalização.");
-    }
+  //   if (!premiacao.dataFinalizacao) {
+  //     throw new Error("A premiação não possui data de finalização.");
+  //   }
 
-    const batch = writeBatch(db);
-    let totalTrofeus = 0;
-    let categoriasMigradas = 0;
-    let selecaoMigrada = 0;
+  //   const batch = writeBatch(db);
+  //   let totalTrofeus = 0;
+  //   let categoriasMigradas = 0;
+  //   let selecaoMigrada = 0;
 
-    // 2. Cria os troféus das categorias
-    for (const categoria of premiacao.categorias ?? []) {
-      // A Seleção da Temporada é tratada separadamente
-      if (categoria.idCategoria === "SELECAO_TEMPORADA") {
-        continue;
-      }
+  //   // 2. Cria os troféus das categorias
+  //   for (const categoria of premiacao.categorias ?? []) {
+  //     // A Seleção da Temporada é tratada separadamente
+  //     if (categoria.idCategoria === "SELECAO_TEMPORADA") {
+  //       continue;
+  //     }
 
-      // Ignora categorias sem vencedor
-      if (!categoria.vencedorId || !categoria.vencedorNome) {
-        continue;
-      }
+  //     // Ignora categorias sem vencedor
+  //     if (!categoria.vencedorId || !categoria.vencedorNome) {
+  //       continue;
+  //     }
 
-      const trofeuId = `${premiacao.id}_categoria_${categoria.idCategoria}`;
+  //     const trofeuId = `${premiacao.id}_categoria_${categoria.idCategoria}`;
 
-      const trofeu: TrofeuJogador = {
-        id: trofeuId,
-        tipo: "CATEGORIA",
-        idPremiacao: premiacao.id,
-        nomeEdicao: premiacao.nome,
-        dataFinalizacao: premiacao.dataFinalizacao,
-        jogador: {
-          id: categoria.vencedorId,
-          nome: categoria.vencedorNome,
-          fotoUrl: categoria.vencedorFotoUrl ?? null,
-        },
-        idCategoria: categoria.idCategoria,
-        nomeCategoria: categoria.nome,
-        detalhes: categoria.detalhes ?? "",
-      };
+  //     const trofeu: TrofeuJogador = {
+  //       id: trofeuId,
+  //       tipo: "CATEGORIA",
+  //       idPremiacao: premiacao.id,
+  //       nomeEdicao: premiacao.nome,
+  //       dataFinalizacao: premiacao.dataFinalizacao,
+  //       jogador: {
+  //         id: categoria.vencedorId,
+  //         nome: categoria.vencedorNome,
+  //         fotoUrl: categoria.vencedorFotoUrl ?? null,
+  //       },
+  //       idCategoria: categoria.idCategoria,
+  //       nomeCategoria: categoria.nome,
+  //       detalhes: categoria.detalhes ?? "",
+  //     };
 
-      const trofeuRef = doc(
-        db,
-        "jogadores",
-        categoria.vencedorId,
-        "trofeus",
-        trofeuId,
-      );
+  //     const trofeuRef = doc(
+  //       db,
+  //       "jogadores",
+  //       categoria.vencedorId,
+  //       "trofeus",
+  //       trofeuId,
+  //     );
 
-      batch.set(trofeuRef, trofeu);
+  //     batch.set(trofeuRef, trofeu);
 
-      totalTrofeus++;
-      categoriasMigradas++;
-    }
+  //     totalTrofeus++;
+  //     categoriasMigradas++;
+  //   }
 
-    // 3. Cria os troféus da Seleção da Temporada
-    const selecao = premiacao.selecaoDaTemporada;
+  //   // 3. Cria os troféus da Seleção da Temporada
+  //   const selecao = premiacao.selecaoDaTemporada;
 
-    if (selecao) {
-      const posicoes: PosicaoSelecaoTemporada[] = [
-        "goleiro",
-        "fixo",
-        "alaEsquerdo",
-        "alaDireito",
-        "pivo",
-      ];
+  //   if (selecao) {
+  //     const posicoes: PosicaoSelecaoTemporada[] = [
+  //       "goleiro",
+  //       "fixo",
+  //       "alaEsquerdo",
+  //       "alaDireito",
+  //       "pivo",
+  //     ];
 
-      for (const posicao of posicoes) {
-        const jogador = selecao[posicao];
+  //     for (const posicao of posicoes) {
+  //       const jogador = selecao[posicao];
 
-        if (!jogador?.id || !jogador.nome) {
-          continue;
-        }
+  //       if (!jogador?.id || !jogador.nome) {
+  //         continue;
+  //       }
 
-        const trofeuId = `${premiacao.id}_selecao_${posicao}`;
+  //       const trofeuId = `${premiacao.id}_selecao_${posicao}`;
 
-        const trofeu: TrofeuJogador = {
-          id: trofeuId,
-          tipo: "SELECAO_TEMPORADA",
-          idPremiacao: premiacao.id,
-          nomeEdicao: premiacao.nome,
-          dataFinalizacao: premiacao.dataFinalizacao,
-          jogador: {
-            id: jogador.id,
-            nome: jogador.nome,
-            fotoUrl: jogador.fotoUrl ?? null,
-          },
-          nomeCategoria: "Seleção da Temporada",
-          posicao,
-        };
+  //       const trofeu: TrofeuJogador = {
+  //         id: trofeuId,
+  //         tipo: "SELECAO_TEMPORADA",
+  //         idPremiacao: premiacao.id,
+  //         nomeEdicao: premiacao.nome,
+  //         dataFinalizacao: premiacao.dataFinalizacao,
+  //         jogador: {
+  //           id: jogador.id,
+  //           nome: jogador.nome,
+  //           fotoUrl: jogador.fotoUrl ?? null,
+  //         },
+  //         nomeCategoria: "Seleção da Temporada",
+  //         posicao,
+  //       };
 
-        const trofeuRef = doc(db, "jogadores", jogador.id, "trofeus", trofeuId);
+  //       const trofeuRef = doc(db, "jogadores", jogador.id, "trofeus", trofeuId);
 
-        batch.set(trofeuRef, trofeu);
+  //       batch.set(trofeuRef, trofeu);
 
-        totalTrofeus++;
-        selecaoMigrada++;
-      }
-    }
+  //       totalTrofeus++;
+  //       selecaoMigrada++;
+  //     }
+  //   }
 
-    // 4. Grava todos os troféus
-    if (totalTrofeus === 0) {
-      throw new Error("Nenhum troféu válido encontrado para migrar.");
-    }
+  //   // 4. Grava todos os troféus
+  //   if (totalTrofeus === 0) {
+  //     throw new Error("Nenhum troféu válido encontrado para migrar.");
+  //   }
 
-    if (totalTrofeus > 500) {
-      throw new Error(
-        "A quantidade de troféus ultrapassa o limite de 500 operações por lote.",
-      );
-    }
+  //   if (totalTrofeus > 500) {
+  //     throw new Error(
+  //       "A quantidade de troféus ultrapassa o limite de 500 operações por lote.",
+  //     );
+  //   }
 
-    await batch.commit();
+  //   await batch.commit();
 
-    return {
-      totalTrofeus,
-      categoriasMigradas,
-      selecaoMigrada,
-    };
-  }
+  //   return {
+  //     totalTrofeus,
+  //     categoriasMigradas,
+  //     selecaoMigrada,
+  //   };
+  // }
 
-  async function handleMigrarTrofeus() {
-    if (!premiacaoId.trim()) {
-      toast.error("Informe o ID da premiação.");
-      return;
-    }
+  // async function handleMigrarTrofeus() {
+  //   if (!premiacaoId.trim()) {
+  //     toast.error("Informe o ID da premiação.");
+  //     return;
+  //   }
 
-    setMigrandoTrofeus(true);
+  //   setMigrandoTrofeus(true);
 
-    try {
-      const resultado = await migrarTrofeusPremiacao(premiacaoId.trim());
+  //   try {
+  //     const resultado = await migrarTrofeusPremiacao(premiacaoId.trim());
 
-      toast.success(
-        `Migração concluída! ${resultado.totalTrofeus} troféus criados.`,
-      );
+  //     toast.success(
+  //       `Migração concluída! ${resultado.totalTrofeus} troféus criados.`,
+  //     );
 
-      console.log("Resultado da migração:", resultado);
-    } catch (error) {
-      console.error("Erro na migração dos troféus:", error);
+  //     console.log("Resultado da migração:", resultado);
+  //   } catch (error) {
+  //     console.error("Erro na migração dos troféus:", error);
 
-      toast.error(
-        error instanceof Error ? error.message : "Erro ao migrar os troféus.",
-      );
-    } finally {
-      setMigrandoTrofeus(false);
-    }
-  }
+  //     toast.error(
+  //       error instanceof Error ? error.message : "Erro ao migrar os troféus.",
+  //     );
+  //   } finally {
+  //     setMigrandoTrofeus(false);
+  //   }
+  // }
 
   async function excluirPremiacaoPorId(premiacaoId: string) {
     const id = premiacaoId.trim();
@@ -589,7 +589,7 @@ export function AddPlayersManual() {
             variant="destructive"
             onClick={handleExcluirPremiacao}
             disabled={
-              excluindoPremiacao || migrandoTrofeus || !premiacaoId.trim()
+              excluindoPremiacao || !premiacaoId.trim()
             }
           >
             {excluindoPremiacao
