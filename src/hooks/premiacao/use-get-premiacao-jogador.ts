@@ -1,9 +1,7 @@
 import { db } from "@/firebase/config";
-import type { PremiacaoEdicao } from "@/types/premiacao/Resultado";
 import type { TrofeuJogador } from "@/types/premiacao/Trofeu";
 import { useQuery } from "@tanstack/react-query";
-import { collection, getDocs, query, where } from "firebase/firestore";
-
+import { collection, getDocs } from "firebase/firestore";
 
 export function useGetPremiosJogador(jogadorId: string | undefined) {
   return useQuery<TrofeuJogador[]>({
@@ -11,33 +9,17 @@ export function useGetPremiosJogador(jogadorId: string | undefined) {
     queryFn: async () => {
       if (!jogadorId) return [];
 
-      const q = query(
-        collection(db, "premiacoes"),
-        where("status", "==", "FINALIZADA")
-      );
+      const trofeusRef = collection(db, "jogadores", jogadorId, "trofeus");
 
-      const querySnapshot = await getDocs(q);
-      const trofeus: TrofeuJogador[] = [];
+      const querySnapshot = await getDocs(trofeusRef);
 
-      querySnapshot.forEach((doc) => {
-        const data = doc.data() as PremiacaoEdicao;
-        const categoriasVencidas = data.categorias.filter(
-          (cat) => cat.vencedorId === jogadorId
-        );
+      const trofeus = querySnapshot.docs.map((documento) => ({
+        ...documento.data(),
+        id: documento.id,
+      })) as TrofeuJogador[];
 
-        categoriasVencidas.forEach((cat) => {
-          trofeus.push({
-            idPremiacao: doc.id,
-            nomeEdicao: data.nome,
-            nomeCategoria: cat.nome,
-            detalhes: cat.detalhes,
-            dataFinalizacao: data.dataFinalizacao || "",
-          });
-        });
-      });
-
-      return trofeus.sort((a, b) => 
-        b.dataFinalizacao.localeCompare(a.dataFinalizacao)
+      return trofeus.sort((a, b) =>
+        b.dataFinalizacao.localeCompare(a.dataFinalizacao),
       );
     },
     enabled: !!jogadorId,

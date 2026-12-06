@@ -21,8 +21,16 @@ import { NotFoundPremiacao } from "@/components/premiacao/not-found-premiacao";
 import { PremiacaoFinalizada } from "@/components/premiacao/premiacao-finalizada";
 import { PremiacaoSemCategorias } from "@/components/premiacao/premiacao-sem-categorias";
 import { PremiacaoSemJogadores } from "@/components/premiacao/premiacao-sem-jogadores";
-
-const SELECAO_TEMPORADA = "Seleção da Temporada";
+import { CheckCircle2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { SELECAO_TEMPORADA } from "@/utils/constants";
 
 const selecaoInicial: SelecaoTemporada = {
   goleiro: null,
@@ -34,6 +42,7 @@ const selecaoInicial: SelecaoTemporada = {
 
 export default function PremiacaoVotacaoPage() {
   const { premiacaoId } = useParams<{ premiacaoId: string }>();
+  const [dialogSucessoAberto, setDialogSucessoAberto] = useState(false);
 
   const {
     data: premiacao,
@@ -142,7 +151,20 @@ export default function PremiacaoVotacaoPage() {
       };
     }
 
-    criarVoto.mutate(payload);
+    criarVoto.mutate(payload, {
+      onSuccess: () => {
+        // Limpa as seleções das categorias.
+        setVotosSelecionados({});
+
+        // Limpa a Seleção da Temporada.
+        setSelecaoTemporada({
+          ...selecaoInicial,
+        });
+
+        // Exibe a confirmação.
+        setDialogSucessoAberto(true);
+      },
+    });
   }
 
   if (carregando) {
@@ -243,6 +265,36 @@ export default function PremiacaoVotacaoPage() {
           </LoadingButton>
         </div>
       </footer>
+
+      <Dialog open={dialogSucessoAberto} onOpenChange={setDialogSucessoAberto}>
+        <DialogContent className="max-w-md text-center">
+          <div className="flex justify-center">
+            <div className="flex size-16 items-center justify-center rounded-full bg-green-500/10">
+              <CheckCircle2 className="size-9 text-green-600" />
+            </div>
+          </div>
+
+          <DialogHeader className="items-center">
+            <DialogTitle className="text-xl">
+              Voto registrado com sucesso!
+            </DialogTitle>
+
+            <DialogDescription className="text-center">
+              Sua participação foi registrada. Obrigado por ajudar a escolher os
+              destaques da temporada!
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="pt-2">
+            <Button
+              className="w-full"
+              onClick={() => setDialogSucessoAberto(false)}
+            >
+              Entendi
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }

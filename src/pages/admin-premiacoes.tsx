@@ -1,24 +1,22 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import {
   PlusCircle,
   ArrowLeft,
   Award,
   AlertCircle,
   Loader2,
+  ExternalLink,
 } from "lucide-react";
 import AddCategoria from "@/components/add-categoria";
 import AddPremiacao from "@/components/add-premiacao";
-import {
-  useGetPremiacoesEmAndamento,
-} from "@/hooks/premiacao/use-get-premiacao-em-andamento";
+import { useGetPremiacoesEmAndamento } from "@/hooks/premiacao/use-get-premiacao-em-andamento";
 import PremiacaoEmAndamentoCard from "@/components/premiacao-em-andamento-card";
 import PremiacaoEmAndamentoDetalhes from "@/components/premiacao-em-andamento-detalhes";
 import type { PremiacaoEdicao } from "@/types/premiacao/Resultado";
+import { Link } from "react-router-dom";
 
 export default function AdminPremiacoes() {
   const [premiacaoSelecionada, setPremiacaoSelecionada] =
@@ -44,11 +42,26 @@ export default function AdminPremiacoes() {
               <ArrowLeft className="h-4 w-4" /> Voltar para lista
             </button>
           ) : null}
-          <h1 className="text-3xl font-bold tracking-tight">
-            {premiacaoSelecionada
-              ? premiacaoSelecionada.nome
-              : "Admin de Premiações"}
-          </h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-3xl font-bold tracking-tight">
+              {premiacaoSelecionada
+                ? premiacaoSelecionada.nome
+                : "Admin de Premiações"}
+            </h1>
+
+            {premiacaoSelecionada && (
+              <Button asChild variant="outline" size="sm" className="gap-2">
+                <Link
+                  to={`/premiacoes/${premiacaoSelecionada.id}/votar`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Abrir votação
+                </Link>
+              </Button>
+            )}
+          </div>
           <p className="text-muted-foreground">
             {premiacaoSelecionada
               ? "Gerencie as categorias, cálculos automáticos e finalize os resultados."
