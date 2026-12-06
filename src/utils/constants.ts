@@ -7,3 +7,5 @@ export const PARTIDA_STATUS = {
 } as const;
 
 export type PartidaStatusType = typeof PARTIDA_STATUS[keyof typeof PARTIDA_STATUS];
+
+export const SELECAO_TEMPORADA = "Seleção da Temporada";

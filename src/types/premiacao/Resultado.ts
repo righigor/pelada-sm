@@ -5,6 +5,19 @@ export interface ResultadoPremio {
   detalhes: string;
 }
 
+export interface JogadorPremiado {
+  id: string;
+  nome: string;
+  fotoUrl: string | null;
+}
+
+export interface SelecaoDaTemporada {
+  goleiro: JogadorPremiado;
+  fixo: JogadorPremiado;
+  alaEsquerdo: JogadorPremiado;
+  alaDireito: JogadorPremiado;
+  pivo: JogadorPremiado;
+}
 
 export interface PremiacaoEdicao {
   id: string;
@@ -12,6 +25,7 @@ export interface PremiacaoEdicao {
   status: "EM_ANDAMENTO" | "FINALIZADA";
   dataCriacao: string;
   dataFinalizacao: string | null;
+
   categorias: Array<{
     idCategoria: string;
     nome: string;
@@ -23,4 +37,6 @@ export interface PremiacaoEdicao {
     vencedorFotoUrl: string | null;
     detalhes: string;
   }>;
+
+  selecaoDaTemporada?: SelecaoDaTemporada;
 }

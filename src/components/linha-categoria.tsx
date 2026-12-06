@@ -1,20 +1,35 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "./ui/button";
-import { Loader2, ExternalLink } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
 import { funcoesPremiacoes } from "@/utils/dicionario/funcoes-premiacoes";
+import type { ResultadoParcialCategoria } from "@/utils/premiacao/apurar-votos-categorias";
+import { DialogDetalhesCategoria } from "./premiacao/dialog-detalhes-categoria";
+import type { ResultadoParcialSelecaoTemporada } from "@/utils/premiacao/apuracao-votos-selecao-temporada";
+import { DialogSelecaoTemporada } from "./premiacao/selecao-temporada/dialog-selecao-temporada";
+import { SELECAO_TEMPORADA } from "@/utils/constants";
 
 interface LinhaCategoriaProps {
-  premiacaoId: string;
   cat: {
     idCategoria: string;
     nome: string;
     tipoCalculo: "AUTOMATICO" | "MANUAL";
     funcaoReferencia: string | null;
   };
+  resultadoParcial?: ResultadoParcialCategoria;
+  resultadoSelecaoTemporada?: ResultadoParcialSelecaoTemporada;
+  carregandoResultado?: boolean;
 }
 
-export function LinhaCategoria({ cat, premiacaoId }: LinhaCategoriaProps) {
+export function LinhaCategoria({
+  cat,
+  resultadoParcial,
+  resultadoSelecaoTemporada,
+  carregandoResultado,
+}: LinhaCategoriaProps) {
+  const [dialogAberto, setDialogAberto] = useState(false);
+
+  const ehSelecaoTemporada = cat.nome === SELECAO_TEMPORADA;
+
   const funcaoDeCalculo = cat.funcaoReferencia
     ? funcoesPremiacoes[cat.funcaoReferencia]
     : null;
@@ -33,12 +48,17 @@ export function LinhaCategoria({ cat, premiacaoId }: LinhaCategoriaProps) {
     staleTime: 1000 * 60 * 5,
   });
 
-  return (
-    <div className="bg-background p-4 border rounded-lg flex items-center justify-between shadow-sm min-h-[88px]">
-      <div className="space-y-1 pr-2">
-        <p className="font-medium flex items-center gap-1.5">🏆 {cat.nome}</p>
+  const lideresParciais =
+    resultadoParcial?.jogadores.filter((jogador) =>
+      resultadoParcial.lideres.includes(jogador.jogadorId),
+    ) ?? [];
 
-        <p className="text-[0.75rem] text-muted-foreground leading-tight">
+  const conteudoCategoria = (
+    <>
+      <div className="space-y-1 pr-2">
+        <p className="flex items-center gap-1.5 font-medium">🏆 {cat.nome}</p>
+
+        <p className="text-[0.75rem] leading-tight text-muted-foreground">
           {cat.tipoCalculo === "AUTOMATICO"
             ? "Cálculo Automático"
             : "Votação pública"}
@@ -54,7 +74,7 @@ export function LinhaCategoria({ cat, premiacaoId }: LinhaCategoriaProps) {
         )}
 
         {cat.tipoCalculo === "AUTOMATICO" && error && (
-          <p className="text-xs text-destructive font-medium">
+          <p className="text-xs font-medium text-destructive">
             Erro ao calcular
           </p>
         )}
@@ -62,15 +82,16 @@ export function LinhaCategoria({ cat, premiacaoId }: LinhaCategoriaProps) {
         {resultadoAutomatico && (
           <div className="flex items-center gap-3 text-right">
             <div>
-              <p className="text-sm font-bold text-primary leading-tight">
+              <p className="text-sm font-bold leading-tight text-primary">
                 {resultadoAutomatico.vencedorNome}
               </p>
+
               <p className="text-[0.7rem] text-muted-foreground">
                 {resultadoAutomatico.detalhes}
               </p>
             </div>
 
-            <div className="size-10 rounded-md overflow-hidden shrink-0">
+            <div className="size-10 shrink-0 overflow-hidden rounded-md">
               {resultadoAutomatico.vencedorFotoUrl ? (
                 <img
                   src={resultadoAutomatico.vencedorFotoUrl}
@@ -78,7 +99,7 @@ export function LinhaCategoria({ cat, premiacaoId }: LinhaCategoriaProps) {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <div className="h-full w-full flex items-center justify-center text-[10px] font-bold bg-muted text-muted-foreground">
+                <div className="flex h-full w-full items-center justify-center bg-muted text-[10px] font-bold text-muted-foreground">
                   {resultadoAutomatico.vencedorNome
                     .substring(0, 2)
                     .toUpperCase()}
@@ -89,25 +110,91 @@ export function LinhaCategoria({ cat, premiacaoId }: LinhaCategoriaProps) {
         )}
 
         {cat.tipoCalculo === "MANUAL" && (
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-8 gap-2"
-          >
-            <Link to={`/premiacoes/${premiacaoId}/votar`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-            <ExternalLink className="h-3.5 w-3.5" />
-            Abrir votação
-            </Link>
-          </Button>
+          <div className="flex items-center gap-3 text-right">
+            {lideresParciais.length > 0 ? (
+              <>
+                <div>
+                  <p className="text-sm font-bold leading-tight text-primary">
+                    {lideresParciais.length > 1
+                      ? "Empate na liderança"
+                      : lideresParciais[0].nome}
+                  </p>
+
+                  <p className="text-[0.7rem] text-muted-foreground">
+                    {lideresParciais.length > 1
+                      ? `${lideresParciais.length} jogadores empatados`
+                      : `${lideresParciais[0].quantidadeVotos} votos`}
+                  </p>
+                </div>
+
+                {lideresParciais.length === 1 && (
+                  <div className="size-10 shrink-0 overflow-hidden rounded-md">
+                    {lideresParciais[0].fotoUrl ? (
+                      <img
+                        src={lideresParciais[0].fotoUrl}
+                        alt={lideresParciais[0].nome}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-muted text-[10px] font-bold text-muted-foreground">
+                        {lideresParciais[0].nome.substring(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </>
+            ) : (
+              <p className="text-xs italic text-muted-foreground">
+                Ver detalhes
+              </p>
+            )}
+          </div>
         )}
 
         {cat.tipoCalculo === "AUTOMATICO" &&
           !isLoading &&
           !resultadoAutomatico &&
           !error && (
-            <p className="text-xs text-muted-foreground italic">Sem dados</p>
+            <p className="text-xs italic text-muted-foreground">Sem dados</p>
           )}
       </div>
-    </div>
+    </>
   );
+
+  const classesCard =
+    "flex min-h-[88px] w-full items-center justify-between rounded-lg border bg-background p-4 text-left shadow-sm";
+
+  if (cat.tipoCalculo === "MANUAL") {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setDialogAberto(true)}
+          disabled={carregandoResultado}
+          className={`${classesCard} cursor-pointer transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-wait disabled:opacity-60`}
+          aria-label={`Ver resultados da categoria ${cat.nome}`}
+        >
+          {conteudoCategoria}
+        </button>
+
+        {ehSelecaoTemporada ? (
+          <DialogSelecaoTemporada
+            open={dialogAberto}
+            onOpenChange={setDialogAberto}
+            resultado={resultadoSelecaoTemporada}
+            carregando={carregandoResultado}
+          />
+        ) : (
+          <DialogDetalhesCategoria
+            open={dialogAberto}
+            onOpenChange={setDialogAberto}
+            categoriaNome={cat.nome}
+            resultadoParcial={resultadoParcial}
+          />
+        )}
+      </>
+    );
+  }
+
+  return <div className={classesCard}>{conteudoCategoria}</div>;
 }
