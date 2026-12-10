@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import AddCategoria from "@/components/add-categoria";
 import AddPremiacao from "@/components/add-premiacao";
-import { useGetPremiacoesEmAndamento } from "@/hooks/premiacao/use-get-premiacao-em-andamento";
+// import { useGetPremiacoesEmAndamento } from "@/hooks/premiacao/use-get-premiacao-em-andamento";
 import PremiacaoEmAndamentoCard from "@/components/premiacao-em-andamento-card";
 import PremiacaoEmAndamentoDetalhes from "@/components/premiacao-em-andamento-detalhes";
 import type { PremiacaoEdicao } from "@/types/premiacao/Resultado";
