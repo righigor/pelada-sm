@@ -92,18 +92,22 @@ export function StoryCompartilhamento({
         "PARTICIPAÇÕES DE GOLS E ASSISTÊNCIAS",
       ),
     },
-    {
-      valor: estatisticas.totalMvps,
-      label: pluralizar(estatisticas.totalMvps, "PRÊMIO MVP", "PRÊMIOS MVP"),
-    },
-    {
-      valor: estatisticas.partidasComMvp,
-      label: pluralizar(
-        estatisticas.partidasComMvp,
-        "PARTIDA COM MVP",
-        "PARTIDAS COM MVP",
-      ),
-    },
+{
+  valor: estatisticas.mvpGeral,
+  label: pluralizar(
+    estatisticas.mvpGeral,
+    "MVP GERAL",
+    "MVPS GERAIS",
+  ),
+},
+{
+  valor: estatisticas.mvpPorTime,
+  label: pluralizar(
+    estatisticas.mvpPorTime,
+    "MVP DO TIME",
+    "MVPs DO TIME",
+  ),
+},
     {
       valor: totalDefesas,
       label: pluralizar(totalDefesas, "DEFESA DIFÍCIL", "DEFESAS DIFÍCEIS"),
