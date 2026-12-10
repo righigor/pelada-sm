@@ -177,7 +177,7 @@ export function StoryCompartilhamento({
         </div>
 
         {/* Estatísticas principais */}
-        <div className="relative z-10 mt-7 grid grid-cols-3 gap-2">
+        <div className="relative z-10 mt-4 grid grid-cols-3 gap-2">
           {indicadoresPrincipais.map((item) => (
             <div
               key={item.label}
@@ -196,7 +196,7 @@ export function StoryCompartilhamento({
 
         {/* Estatísticas complementares */}
         {indicadores.length > 0 && (
-          <div className="relative z-10 mt-6">
+          <div className="relative z-10 mt-4">
             <div className="mb-3 flex items-center gap-2">
               <div className="h-px flex-1 bg-white/15" />
               <span className="text-[9px] font-bold tracking-[0.2em] text-white/40">
@@ -205,7 +205,7 @@ export function StoryCompartilhamento({
               <div className="h-px flex-1 bg-white/15" />
             </div>
 
-            <div className="grid grid-cols-2 gap-x-4 gap-y-5">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-3">
               {indicadores.map((item) => (
                 <div key={item.label} className="min-w-0">
                   <strong className="block text-2xl font-black tabular-nums text-white">
