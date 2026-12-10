@@ -24,6 +24,7 @@ import { AdminCaixinhaPage } from "@/pages/admin-caixinha";
 import { EstatisticasPage } from "@/pages/estatisticas-page";
 import AdminJogadoresStatusPage from "@/pages/admin-jogadores-status";
 import PremiacaoVotacaoPage from "@/pages/premiacao-votacao-page";
+import RetrospectivaJogadorPage from "@/pages/retrospectiva-jogador-page";
 
 const router = createBrowserRouter([
   {
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <App /> },
       { path: "/jogadores", element: <AllJogadoresPage /> },
+      { path: "/jogadores/:id/retrospectiva/:temporada", element: <RetrospectivaJogadorPage /> },
       { path: "/jogadores/:id", element: <DetalhesJogadorPage /> },
       
       { path: "/premiacoes", element: <PremiacoesPage /> },
