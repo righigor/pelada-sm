@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Search, Sparkles, Trophy } from "lucide-react";
 import {
   Dialog,
@@ -25,8 +25,6 @@ function marcarComoVisualizado() {
 }
 
 export default function AvisoRetrospectivaDialog() {
-  const navigate = useNavigate();
-
   const hoje = new Date();
   const podeExibir = hoje.getMonth() === 11 && hoje.getDate() >= 10;
 
@@ -67,13 +65,6 @@ export default function AvisoRetrospectivaDialog() {
   function handleFechar() {
     marcarComoVisualizado();
     setOpen(false);
-  }
-
-  function handleSelecionarJogador(jogadorId: string) {
-    marcarComoVisualizado();
-    setOpen(false);
-
-    navigate(`/jogadores/${jogadorId}/retrospectiva/${anoAtual}`);
   }
 
   if (!podeExibir) return null;
@@ -162,10 +153,13 @@ export default function AvisoRetrospectivaDialog() {
                   {!isPending &&
                     !error &&
                     jogadores.map(([id, jogador]) => (
-                      <button
+                      <Link
                         key={id}
-                        type="button"
-                        onClick={() => handleSelecionarJogador(id)}
+                        to={`/jogadores/${id}/retrospectiva/${anoAtual}`}
+                        onClick={() => {
+                          marcarComoVisualizado();
+                          setOpen(false);
+                        }}
                         className="flex w-full items-center gap-3 rounded-xl border border-white/5 bg-[#172033] p-3 text-left transition-colors hover:border-[#2563EB]/50 hover:bg-[#1E2B43]"
                       >
                         {jogador.fotoUrl ? (
@@ -196,7 +190,7 @@ export default function AvisoRetrospectivaDialog() {
                           size={16}
                           className="shrink-0 text-[#60A5FA]"
                         />
-                      </button>
+                      </Link>
                     ))}
                 </div>
               )}
