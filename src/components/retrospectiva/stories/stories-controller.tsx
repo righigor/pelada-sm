@@ -133,9 +133,10 @@ export default function StoriesController({
             partidasComMvp={storyAtual.partidasComMvp}
           />
         );
-
       case "PREMIACAO":
-        return <StoryPremiacao premiacao={storyAtual.premiacao} />;
+        return (
+          <StoryPremiacao premiacao={storyAtual.premiacao} pausado={pausado} />
+        );
 
       case "ENCERRAMENTO":
         return (

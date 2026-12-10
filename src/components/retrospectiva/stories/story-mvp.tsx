@@ -16,7 +16,7 @@ export default function StoryMvp({
   partidasComMvp,
 }: StoryMvpProps) {
   return (
-    <div className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-[#090B09] px-6 pb-24 pt-24 text-white">
+    <div className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-[#090B09] px-6 pb-24 pt-16 text-white">
       {/* Brilho de fundo */}
       <div className="pointer-events-none absolute left-1/2 top-1/4 h-80 w-80 -translate-x-1/2 rounded-full bg-[#D6AD52]/10 blur-[100px]" />
 
@@ -34,10 +34,10 @@ export default function StoryMvp({
             stiffness: 100,
             damping: 12,
           }}
-          className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full border border-[#D6AD52]/50 bg-gradient-to-br from-[#D6AD52]/25 to-[#D6AD52]/5 shadow-[0_0_50px_rgba(214,173,82,0.12)]"
+          className="mx-auto mb-4 flex size-18 items-center justify-center rounded-full border border-[#D6AD52]/50 bg-gradient-to-br from-[#D6AD52]/25 to-[#D6AD52]/5 shadow-[0_0_50px_rgba(214,173,82,0.12)]"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#D6AD52]/40">
-            <Crown size={34} className="text-[#D6AD52]" strokeWidth={1.5} />
+          <div className="flex size-12 items-center justify-center rounded-full border border-[#D6AD52]/40">
+            <Crown size={28} className="text-[#D6AD52]" strokeWidth={1.5} />
           </div>
         </motion.div>
 
@@ -46,13 +46,13 @@ export default function StoryMvp({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mb-8 text-center"
+          className="mb-4 text-center"
         >
           <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#D6AD52]">
             Reconhecimento em quadra
           </p>
 
-          <h2 className="mt-3 text-4xl font-black uppercase leading-[0.95] tracking-tight">
+          <h2 className="mt-3 text-2xl font-black uppercase leading-[0.95] tracking-tight">
             Você foi
             <span className="mt-1 block text-[#D6AD52]">MVP!</span>
           </h2>
@@ -72,7 +72,7 @@ export default function StoryMvp({
             damping: 12,
             delay: 0.45,
           }}
-          className="relative mb-5 overflow-hidden rounded-3xl border border-[#D6AD52]/30 bg-gradient-to-br from-[#D6AD52]/15 to-white/[0.02] px-6 py-6 text-center"
+          className="relative mb-3 overflow-hidden rounded-3xl border border-[#D6AD52]/30 bg-gradient-to-br from-[#D6AD52]/15 to-white/[0.02] p-5 text-center"
         >
           <div className="absolute -right-8 -top-10 h-32 w-32 rounded-full border-[20px] border-[#D6AD52]/[0.05]" />
 
@@ -84,7 +84,7 @@ export default function StoryMvp({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7, duration: 0.5 }}
-            className="relative mt-2 block text-8xl font-black leading-none tracking-tighter text-[#D6AD52]"
+            className="relative mt-2 block text-6xl font-black leading-none tracking-tighter text-[#D6AD52]"
           >
             {total}
           </motion.span>
@@ -102,18 +102,18 @@ export default function StoryMvp({
             transition={{ duration: 0.6, delay: 0.8 }}
             className="rounded-2xl border border-[#D6AD52]/20 bg-white/[0.04] p-4"
           >
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-3 flex items-center justify-between">
               <Trophy size={19} className="text-[#D6AD52]" />
               <span className="text-[9px] font-bold uppercase tracking-wider text-white/35">
                 Geral
               </span>
             </div>
 
-            <span className="text-4xl font-black tracking-tighter text-white">
+            <span className="text-2xl font-black tracking-tighter text-white">
               {mvpGeral}
             </span>
 
-            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-white/40">
+            <p className="text-[9px] font-bold uppercase tracking-wider text-white/40">
               {mvpGeral === 1 ? "MVP geral" : "MVPs gerais"}
             </p>
           </motion.div>
@@ -124,18 +124,18 @@ export default function StoryMvp({
             transition={{ duration: 0.6, delay: 0.9 }}
             className="rounded-2xl border border-[#D6AD52]/20 bg-white/[0.04] p-4"
           >
-            <div className="mb-4 flex items-center justify-between">
+            <div className="mb-3 flex items-center justify-between">
               <Medal size={19} className="text-[#D6AD52]" />
               <span className="text-[9px] font-bold uppercase tracking-wider text-white/35">
                 Por time
               </span>
             </div>
 
-            <span className="text-4xl font-black tracking-tighter text-white">
+            <span className="text-2xl font-black tracking-tighter text-white">
               {mvpPorTime}
             </span>
 
-            <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-white/40">
+            <p className="text-[9px] font-bold uppercase tracking-wider text-white/40">
               {mvpPorTime === 1 ? "MVP por time" : "MVPs por time"}
             </p>
           </motion.div>
@@ -146,7 +146,7 @@ export default function StoryMvp({
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 1.1 }}
-          className="mt-4 flex items-center justify-center gap-3 rounded-xl bg-[#D6AD52] px-4 py-3 text-[#090B09]"
+          className="mt-2 flex items-center justify-center gap-3 rounded-xl bg-[#D6AD52] px-4 py-3 text-[#090B09]"
         >
           <Star size={18} fill="currentColor" />
 
