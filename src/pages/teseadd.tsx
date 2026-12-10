@@ -22,6 +22,7 @@ import {
   // where,
   getDocs,
 } from "firebase/firestore";
+import useGetAllNamesJogadores from "@/hooks/jogadores/use-get-names-jogadores";
 // import type { PremiacaoEdicao } from "@/types/premiacao/Resultado";
 // import type {
 //   TrofeuJogador,
@@ -33,7 +34,10 @@ type OpcaoVoto = "Linha" | "Goleiro" | "Espera";
 export function AddPlayersManual() {
   const { data: jogadores, isPending: loadingJogadores } = useGetAllJogadores();
   const { data: partidas, isPending: loadingPartidas } = useGetAllPartidas();
+  const {data:jogs} = useGetAllNamesJogadores();
 
+  console.log("Jogadores carregados:", jogs);
+  
   const [loading, setLoading] = useState(false);
   const [isNewPartida, setIsNewPartida] = useState(false);
 
@@ -410,6 +414,7 @@ export function AddPlayersManual() {
       setExcluindoPremiacao(false);
     }
   }
+
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 p-4">

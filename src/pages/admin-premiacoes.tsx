@@ -17,6 +17,7 @@ import PremiacaoEmAndamentoCard from "@/components/premiacao-em-andamento-card";
 import PremiacaoEmAndamentoDetalhes from "@/components/premiacao-em-andamento-detalhes";
 import type { PremiacaoEdicao } from "@/types/premiacao/Resultado";
 import { Link } from "react-router-dom";
+import { useGetAllPremiacoes } from "@/hooks/premiacao/use-get-all-premiacoes";
 
 export default function AdminPremiacoes() {
   const [premiacaoSelecionada, setPremiacaoSelecionada] =
@@ -28,7 +29,7 @@ export default function AdminPremiacoes() {
     data: premiacoesAtivas,
     isLoading,
     error,
-  } = useGetPremiacoesEmAndamento();
+  } = useGetAllPremiacoes();
 
   return (
     <div className="w-full max-w-6xl mx-auto space-y-6 mt-8 container px-8 py-8">
