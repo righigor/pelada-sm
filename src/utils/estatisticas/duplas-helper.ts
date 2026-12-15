@@ -2,7 +2,6 @@ import type { JogadorNewResponseType } from "@/types/jogadores/Jogador";
 import type { PartidaByIDResponseType } from "@/types/partida/PartidaById";
 import type { PartidaKey } from "@/types/PartidaStore";
 
-
 export interface DuplaType {
   id1: string;
   id2: string;
@@ -27,12 +26,14 @@ function getApelidoDupla(ga: number): string {
 }
 
 /**
- * Calcula os rankings de duplas. 
+ * Calcula os rankings de duplas.
  * Usa os stats do jogador para frequência e varre as partidas para o G/A exato juntos.
  */
+
 export function calcularRankingDuplas(
   jogadores: JogadorNewResponseType[],
-  partidasFinalizadas: PartidaByIDResponseType[]
+  partidasFinalizadas: PartidaByIDResponseType[],
+  limite = 10,
 ): { porFrequencia: DuplaType[]; porGA: DuplaType[] } {
   // Mapa para armazenar as duplas. A chave é um hash dos dois IDs ordenados alfabeticamente.
   const duosMap = new Map<
@@ -72,7 +73,7 @@ export function calcularRankingDuplas(
 
     for (const timeKey in times) {
       const jogadoresDoTime = Object.keys(
-        times[timeKey as PartidaKey].jogadores
+        times[timeKey as PartidaKey].jogadores,
       );
 
       // Compara todos contra todos dentro do mesmo time (O(n²) pequeno, max 5 jogadores = 10 combinações)
@@ -100,9 +101,9 @@ export function calcularRankingDuplas(
 
   // 3. Mapeia para o tipo final de resposta, buscando nomes e fotos
   const jogadoresIndex = new Map(jogadores.map((j) => [j.id, j]));
-  
+
   const duosFormatados: DuplaType[] = [];
-  
+
   duosMap.forEach((duo) => {
     const j1 = jogadoresIndex.get(duo.id1);
     const j2 = jogadoresIndex.get(duo.id2);
@@ -126,11 +127,11 @@ export function calcularRankingDuplas(
   // 4. Ordena e retorna os Top 10 de cada categoria
   const porFrequencia = [...duosFormatados]
     .sort((a, b) => b.vezesJuntos - a.vezesJuntos)
-    .slice(0, 10);
+    .slice(0, limite);
 
   const porGA = [...duosFormatados]
     .sort((a, b) => b.gaJuntos - a.gaJuntos)
-    .slice(0, 10);
+    .slice(0, limite);
 
   return { porFrequencia, porGA };
 }

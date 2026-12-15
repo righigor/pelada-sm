@@ -15,6 +15,8 @@ import StoryMvp from "./story-mvp";
 import StoryPremiacao from "./story-premiacao";
 import StoryEncerramento from "./story-encerramento";
 import { StoryCompartilhamento } from "./story-compartilhamento";
+import StoryDuplas from "./story-duplas";
+import StorySelecao from "./story-selecao";
 
 interface StoriesControllerProps {
   stories: RetrospectivaStory[];
@@ -121,6 +123,24 @@ export default function StoriesController({
           <StoryMesMaisOfensivo
             mes={storyAtual.mes}
             participacoesOfensivas={storyAtual.participacoesOfensivas}
+          />
+        );
+
+      case "DUPLAS":
+        return (
+          <StoryDuplas
+            duplaMaisFrequente={storyAtual.duplaMaisFrequente}
+            duplaMaisOfensiva={storyAtual.duplaMaisOfensiva}
+          />
+        );
+
+      case "SELECAO":
+        return (
+          <StorySelecao
+            jogadores={storyAtual.jogadores}
+            jogadorPrincipalNome={jogador.nome}
+            jogadorPrincipalFoto={jogador.fotoUrl ?? null}
+            totalPartidas={storyAtual.totalPartidas}
           />
         );
 

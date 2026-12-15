@@ -64,8 +64,6 @@ export default function DetalhesJogadorPage() {
   const mesAtual = new Date().getMonth(); // Janeiro = 0, dezembro = 11
   const mostrarRetrospectiva = mesAtual === 11;
 
-  console.log(mostrarRetrospectiva, "mostrarRetrospectiva");
-
   return (
     <div className="container mx-auto space-y-8 p-4 sm:p-8">
       <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

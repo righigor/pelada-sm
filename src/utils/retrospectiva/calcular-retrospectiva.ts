@@ -3,6 +3,11 @@ import type { PartidaByIDResponseType } from "@/types/partida/PartidaById";
 import type { PartidaKey } from "@/types/PartidaStore";
 import type { TrofeuJogador } from "@/types/premiacao/Trofeu";
 import { PARTIDA_STATUS } from "@/utils/constants";
+import type { JogadorNewResponseType } from "@/types/jogadores/Jogador";
+import {
+  calcularRankingDuplas,
+  type DuplaType,
+} from "@/utils/estatisticas/duplas-helper";
 
 const TIME_ZONE = "America/Sao_Paulo";
 
@@ -73,6 +78,17 @@ export interface EstatisticasRetrospectiva {
   estatisticasMensais: EstatisticasMes[];
   premiacoes: GrupoPremiacao[];
   partidas: EstatisticaPartidaJogador[];
+  duplaMaisFrequente: DuplaType | null;
+  duplaMaisOfensiva: DuplaType | null;
+  selecao: DuplaType[];
+}
+
+interface CalcularRetrospectivaParams {
+  jogadorId: string;
+  temporada: string;
+  partidas: PartidaByIDResponseType[];
+  trofeus: TrofeuJogador[];
+  jogadores: JogadorNewResponseType[];
 }
 
 export type RetrospectivaStory =
@@ -140,6 +156,18 @@ export type RetrospectivaStory =
       tipo: "COMPARTILHAMENTO";
       id: "compartilhamento";
       estatisticas: EstatisticasRetrospectiva;
+    }
+  | {
+      tipo: "DUPLAS";
+      id: "duplas";
+      duplaMaisFrequente: DuplaType | null;
+      duplaMaisOfensiva: DuplaType | null;
+    }
+  | {
+      tipo: "SELECAO";
+      id: "selecao";
+      jogadores: DuplaType[];
+      totalPartidas: number;
     };
 
 interface CalcularRetrospectivaParams {
@@ -327,11 +355,69 @@ function agruparPremiacoes(
   return Array.from(grupos.values());
 }
 
+function calcularDestaquesDuplas(
+  jogadorId: string,
+  temporada: string,
+  jogadores: JogadorNewResponseType[],
+  partidas: PartidaByIDResponseType[],
+) {
+  // Cria uma versão dos jogadores com os companheiros
+  // registrados especificamente na temporada selecionada.
+  const jogadoresDaTemporada = jogadores.map((jogador) => ({
+    ...jogador,
+    stats: {
+      ...jogador.stats,
+      companheiros: jogador.stats?.temporadas?.[temporada]?.companheiros ?? {},
+    },
+  }));
+
+  const partidasDaTemporada = partidas.filter(
+    (partida) =>
+      partida.status === PARTIDA_STATUS.FINALIZADO &&
+      pertenceATemporada(obterDataPartida(partida), temporada),
+  );
+
+  const rankings = calcularRankingDuplas(
+    jogadoresDaTemporada,
+    partidasDaTemporada,
+    Number.MAX_SAFE_INTEGER,
+  );
+
+  const duplasDoJogador = rankings.porFrequencia.filter(
+    (dupla) => dupla.id1 === jogadorId || dupla.id2 === jogadorId,
+  );
+
+  const obterNomeCompanheiro = (dupla: DuplaType) =>
+    dupla.id1 === jogadorId ? dupla.nome2 : dupla.nome1;
+
+  const ordenarDesempate = (a: DuplaType, b: DuplaType) =>
+    b.gaJuntos - a.gaJuntos ||
+    obterNomeCompanheiro(a).localeCompare(obterNomeCompanheiro(b), "pt-BR");
+
+  const porFrequencia = [...duplasDoJogador].sort(
+    (a, b) => b.vezesJuntos - a.vezesJuntos || ordenarDesempate(a, b),
+  );
+
+  const porGA = [...duplasDoJogador].sort(
+    (a, b) =>
+      b.gaJuntos - a.gaJuntos ||
+      b.vezesJuntos - a.vezesJuntos ||
+      a.apelido.localeCompare(b.apelido, "pt-BR"),
+  );
+
+  return {
+    duplaMaisFrequente: porFrequencia[0] ?? null,
+    duplaMaisOfensiva: porGA[0] ?? null,
+    selecao: porFrequencia.slice(0, 3),
+  };
+}
+
 export function calcularRetrospectiva({
   jogadorId,
   temporada,
   partidas,
   trofeus,
+  jogadores,
 }: CalcularRetrospectivaParams): EstatisticasRetrospectiva {
   const partidasDoJogador = calcularEstatisticasPartidas(
     jogadorId,
@@ -392,6 +478,13 @@ export function calcularRetrospectiva({
       null,
     );
 
+  const destaquesDuplas = calcularDestaquesDuplas(
+    jogadorId,
+    temporada,
+    jogadores,
+    partidas,
+  );
+
   return {
     temporada,
     totalPartidas: partidasDoJogador.length,
@@ -419,6 +512,7 @@ export function calcularRetrospectiva({
     estatisticasMensais,
     premiacoes,
     partidas: partidasDoJogador,
+    ...destaquesDuplas,
   };
 }
 
@@ -489,6 +583,23 @@ export function gerarStoriesRetrospectiva(
     });
   }
 
+  if (estatisticas.duplaMaisFrequente || estatisticas.duplaMaisOfensiva) {
+    stories.push({
+      tipo: "DUPLAS",
+      id: "duplas",
+      duplaMaisFrequente: estatisticas.duplaMaisFrequente,
+      duplaMaisOfensiva: estatisticas.duplaMaisOfensiva,
+    });
+  }
+
+  if (estatisticas.selecao.length > 0) {
+    stories.push({
+      tipo: "SELECAO",
+      id: "selecao",
+      jogadores: estatisticas.selecao,
+      totalPartidas: estatisticas.totalPartidas,
+    });
+  }
   if (estatisticas.totalMvps > 0) {
     stories.push({
       tipo: "MVP",
