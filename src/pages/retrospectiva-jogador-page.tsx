@@ -11,6 +11,7 @@ import {
 } from "@/utils/retrospectiva/calcular-retrospectiva";
 
 import StoriesController from "@/components/retrospectiva/stories/stories-controller";
+import { useGetAllJogadores } from "@/hooks/jogadores/use-get-all-jogadores";
 
 export default function RetrospectivaJogadorPage() {
   const { id, temporada } = useParams<{
@@ -36,10 +37,16 @@ export default function RetrospectivaJogadorPage() {
     error: erroTrofeus,
   } = useGetPremiosJogador(id);
 
+  const {
+    data: jogadores,
+    isPending: carregandoJogadores,
+    error: erroJogadores,
+  } = useGetAllJogadores();
+
   const temporadaValida = !!temporada && /^\d{4}$/.test(temporada);
 
   const estatisticas = useMemo(() => {
-    if (!id || !temporadaValida || !partidas || !trofeus) {
+    if (!id || !temporadaValida || !partidas || !trofeus || !jogadores) {
       return null;
     }
 
@@ -48,8 +55,9 @@ export default function RetrospectivaJogadorPage() {
       temporada,
       partidas,
       trofeus,
+      jogadores,
     });
-  }, [id, temporada, temporadaValida, partidas, trofeus]);
+  }, [id, temporada, temporadaValida, partidas, trofeus, jogadores]);
 
   const stories = useMemo(() => {
     if (!estatisticas) return [];
@@ -65,7 +73,12 @@ export default function RetrospectivaJogadorPage() {
     );
   }
 
-  if (carregandoJogador || carregandoPartidas || carregandoTrofeus) {
+  if (
+    carregandoJogador ||
+    carregandoPartidas ||
+    carregandoTrofeus ||
+    carregandoJogadores
+  ) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#090B09] text-white">
         Preparando sua retrospectiva...
@@ -73,7 +86,7 @@ export default function RetrospectivaJogadorPage() {
     );
   }
 
-  const erro = erroJogador || erroPartidas || erroTrofeus;
+  const erro = erroJogador || erroPartidas || erroTrofeus || erroJogadores;
 
   if (erro) {
     return (
