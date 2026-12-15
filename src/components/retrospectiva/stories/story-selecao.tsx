@@ -156,7 +156,7 @@ export default function StorySelecao({
         </p>
 
         <h1 className="mt-2 text-2xl font-black uppercase tracking-tight">
-          Minhas Maiores <span className="text-[#60A5FA]">Parcerias</span>
+          Suas Maiores <span className="text-[#60A5FA]">Parcerias</span>
         </h1>
 
         <p className="mt-1 text-[11px] text-white/50">
